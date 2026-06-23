@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: overlay-in var(--t-base);
+  padding: 20px;
+}
+@keyframes overlay-in{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
+.modal-box{
+  background: var(--bg-elevated);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-modal);
+  width: 100%;
+  max-width: 420px;
+  padding: 26px;
+  animation: modal-in var(--t-base);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-box.modal-wide{ max-width: 560px; }
+.modal-box.modal-narrow{ max-width: 360px; }
+
+@keyframes modal-in{
+  from{ opacity: 0; transform: scale(.94) translateY(10px); }
+  to{ opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-title{
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.modal-field{ margin-bottom: 14px; }
+.modal-field label{
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+}
+.modal-input-wrap{ position: relative; }
+.modal-input{
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-size: 14px;
+  background: var(--bg);
+  transition: border-color var(--t-fast);
+}
+.modal-input:focus{ border-color: var(--text); }
+.modal-input.with-action{ padding-right: 44px; }
+
+.input-action-btn{
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.input-action-btn svg{ width: 15px; height: 15px; }
+.input-action-btn:hover{ background: var(--surface); color: var(--text); }
+
+.modal-hint{ font-size: 11.5px; color: var(--text-tertiary); margin-top: 6px; }
+
+.modal-actions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+  flex: none;
+}
+
+.modal-close-x{
+  position: absolute;
+  top: 18px; right: 18px;
+}
+
+/* notes list modal */
+.notes-list{
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px -10px 0;
+}
+.note-row{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition: background var(--t-fast);
+  position: relative;
+}
+.note-row:hover{ background: var(--surface); }
+.note-row-icon{
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  flex: none;
+  color: var(--text-secondary);
+}
+.note-row-icon svg{ width: 15px; height: 15px; }
+.note-row-title{
+  flex: 1 1 auto;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.note-row-size{
+  font-size: 12px;
+  color: var(--text-tertiary);
+  flex: none;
+}
+.note-row-menu-wrap{ position: relative; flex: none; }
+
+.notes-modal-header{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.notes-modal-header .pill-btn{ flex: none; }
+
+.notes-empty{
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--text-tertiary);
+  font-size: 13.5px;
+}
+
+/* settings modal */
+.settings-group{ margin-bottom: 22px; }
+.settings-group:last-child{ margin-bottom: 4px; }
+.settings-group-title{
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+}
+.settings-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 2px;
+  gap: 14px;
+}
+.settings-row-label{ font-size: 14px; }
+.settings-row-desc{ font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+
+.segmented{
+  display: inline-flex;
+  background: var(--surface);
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  gap: 2px;
+}
+.segmented button{
+  height: 28px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.segmented button.active{ background: var(--bg-elevated); color: var(--text); }
+
+.switch{
+  width: 42px; height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-active);
+  position: relative;
+  flex: none;
+  transition: background var(--t-fast);
+  border: 1px solid var(--border);
+}
+.switch::after{
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform var(--t-fast);
+}
+.switch.on{ background: var(--text); }
+.switch.on::after{ transform: translateX(16px); }
+
+select.modal-select{
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0 14px;
+  font-size: 13px;
+  background: var(--bg-elevated);
+}
+
+/* confirm modal */
+.confirm-text{ font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 4px; }

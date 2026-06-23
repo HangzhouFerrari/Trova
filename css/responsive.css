@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Responsive — phones
+   ========================================================================== */
+
+@media (max-width: 760px){
+
+  #split-container{
+    flex-direction: column;
+  }
+
+  #left-panel{
+    min-width: 0;
+    min-height: 160px;
+    width: 100% !important;
+  }
+  #split-container.has-split #left-panel{
+    flex: 1 1 auto;
+  }
+
+  #resizer{
+    flex: 0 0 5px;
+    cursor: row-resize;
+    width: 100%;
+  }
+  #resizer::after{
+    top: 2px; bottom: auto; left: 0; right: 0;
+    height: 1px; width: auto;
+  }
+
+  #right-panel{
+    flex-basis: 46% !important;
+    min-width: 0;
+    min-height: 200px;
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  #split-elements{ padding: 10px; gap: 8px; }
+
+  #top-actions{
+    top: 16px;
+    right: 16px;
+  }
+
+  .home-inner{ margin-top: -20px; gap: 22px; }
+  #logo-svg{ width: 170px; }
+  #logo-svg text{ font-size: 64px; }
+
+  .shortcuts-grid{ gap: 12px; }
+  .shortcut-label{ font-size: 11.5px; }
+
+  .shortcuts-header{ top: -30px; }
+
+  .search-view-inner{ padding: 18px 16px 0; }
+
+  .category-pills{
+    max-width: 100%;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .category-pills::-webkit-scrollbar{ display: none; }
+  .cat-pill{ flex: none; }
+
+  .modal-box{ padding: 20px; max-width: 100%; }
+  .modal-box.modal-wide{ max-width: 100%; }
+
+  .media-grid{ grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+
+  .result-snippet{ max-width: none; }
+
+  #split-container.maximized #right-panel{ flex: 1 1 100%; border-top: none; }
+}
+
+@media (max-width: 420px){
+  .shortcuts-grid{ grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  #logo-svg{ width: 150px; }
+}

@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+
+:root{
+  /* type */
+  --font-display: "EB Garamond", serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* radii */
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease: cubic-bezier(.4,0,.2,1);
+  --t-fast: 120ms var(--ease);
+  --t-base: 200ms var(--ease);
+  --t-slow: 360ms var(--ease);
+
+  /* elevation — used sparingly, modals + floating pills only */
+  --shadow-float: 0 2px 14px rgba(0,0,0,.07);
+  --shadow-modal: 0 24px 60px rgba(0,0,0,.20);
+
+  /* layout */
+  --left-min: 320px;
+  --right-min: 280px;
+  --right-default: 38%;
+  --topbar-h: 76px;
+}
+
+/* ---------- light (default) ---------- */
+:root,
+:root[data-theme="light"]{
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --surface: #f4f4f4;
+  --surface-hover: #ececec;
+  --surface-active: #e4e4e4;
+  --border: #e3e3e3;
+  --border-strong: #cfcfcf;
+  --text: #121212;
+  --text-secondary: #6b6b6e;
+  --text-tertiary: #9a9a9d;
+  --accent: #121212;
+  --accent-text: #ffffff;
+  --danger: #c4392f;
+  --overlay: rgba(15,15,15,.36);
+  --scrollbar: rgba(0,0,0,.18);
+}
+
+/* ---------- dark ---------- */
+:root[data-theme="dark"]{
+  --bg: #0c0c0d;
+  --bg-elevated: #161617;
+  --surface: #1a1a1c;
+  --surface-hover: #222224;
+  --surface-active: #2a2a2c;
+  --border: #2a2a2c;
+  --border-strong: #3a3a3d;
+  --text: #f3f3f3;
+  --text-secondary: #a3a3a6;
+  --text-tertiary: #75757a;
+  --accent: #f3f3f3;
+  --accent-text: #0c0c0d;
+  --danger: #e2655c;
+  --overlay: rgba(0,0,0,.55);
+  --scrollbar: rgba(255,255,255,.18);
+
+  --shadow-float: 0 2px 14px rgba(0,0,0,.4);
+  --shadow-modal: 0 24px 60px rgba(0,0,0,.6);
+}
+
+@media (prefers-reduced-motion: reduce){
+  :root{
+    --t-fast: 1ms;
+    --t-base: 1ms;
+    --t-slow: 1ms;
+  }
+}

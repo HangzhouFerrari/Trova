@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+  margin: 0;
+}
+
+body{
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  transition: background var(--t-base), color var(--t-base);
+}
+
+#app{
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+}
+
+button{
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+input{
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+a{ color: inherit; }
+
+svg{ display: block; }
+
+::selection{
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* scrollbars — slim, unobtrusive */
+*{
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+*::-webkit-scrollbar{ width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb{ background: var(--scrollbar); border-radius: 8px; }
+*::-webkit-scrollbar-track{ background: transparent; }
+
+:focus-visible{
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+[hidden]{ display: none !important; }
+
+/* logo */
+#logo-svg{
+  width: 230px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+#logo-svg text{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 64px;
+  fill: var(--text);
+  letter-spacing: 0.5px;
+}

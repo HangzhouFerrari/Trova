@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Layout — split container
+   ========================================================================== */
+
+#split-container{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  position: relative;
+}
+
+#left-panel{
+  position: relative;
+  height: 100%;
+  flex: 1 1 auto;
+  min-width: var(--left-min);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: flex-basis var(--t-base);
+}
+
+#split-container.has-split #left-panel{
+  flex: 0 0 auto;
+}
+
+#resizer{
+  flex: 0 0 5px;
+  cursor: col-resize;
+  position: relative;
+  background: transparent;
+  z-index: 5;
+}
+#resizer::after{
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 2px;
+  width: 1px;
+  background: var(--border);
+  transition: background var(--t-fast);
+}
+#resizer:hover::after,
+#resizer.dragging::after{
+  background: var(--border-strong);
+}
+#resizer.dragging{ cursor: col-resize; }
+
+#right-panel{
+  flex: 0 0 var(--right-default);
+  min-width: var(--right-min);
+  height: 100%;
+  border-left: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#split-elements{
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px;
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* top actions, top right of the search engine */
+#top-actions{
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: flex;
+  gap: 10px;
+  z-index: 6;
+}
+
+/* views fill the left panel */
+.view{
+  flex: 1 1 auto;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+}
+
+#home-view{
+  align-items: center;
+  justify-content: center;
+}
+.home-inner{
+  width: 100%;
+  max-width: 560px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 46px;
+  margin-top: -40px;
+}
+
+#search-view{
+  align-items: stretch;
+}
+.search-view-inner{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px 0;
+  overflow: hidden;
+}
+#results-scroll{
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-bottom: 48px;
+  margin-top: 18px;
+}
+
+/* maximize mode — one split element fills the whole app */
+#split-container.maximized #left-panel,
+#split-container.maximized #resizer{
+  display: none;
+}
+#split-container.maximized #right-panel{
+  flex: 1 1 100%;
+  border-left: none;
+}
